@@ -1,0 +1,18 @@
+# Diretórios de build
+/bin/
+/lib/
+
+# Arquivos de configuração do VS Code
+.vscode/
+
+# Arquivos de sistema
+*.class
+*.log
+*.tmp
+*.swp
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
