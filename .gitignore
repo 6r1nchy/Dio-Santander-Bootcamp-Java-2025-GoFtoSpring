@@ -4,6 +4,7 @@
 # Diretórios de build
 /bin/
 /lib/
+/target/
 
 # Arquivos de sistema
 *.class
