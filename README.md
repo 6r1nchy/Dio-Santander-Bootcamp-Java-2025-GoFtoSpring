@@ -1,33 +1,35 @@
-# Strategy Pattern com Java
+# Singleton com Java
 
-Explorando o padrão de projeto Strategy com um exemplo em Java puro.
+Entenda o padrão de projeto Singleton, que garante que uma classe tenha apenas uma instância e fornece um ponto de acesso global a ela.
 
-## O que é o Padrão Strategy?
-O padrão Strategy é um padrão de design comportamental que permite definir uma família de algoritmos, encapsulá-los e torná-los intercambiáveis. Esse padrão permite que o algoritmo varie independentemente dos clientes que o utilizam.
+## O que é Singleton?
+O padrão Singleton é um padrão de projeto criacional que garante que uma classe tenha apenas uma instância durante todo o ciclo de vida da aplicação e forneça um ponto de acesso global a ela. Ele é comumente utilizado para gerenciar recursos compartilhados, como configurações, conexões com banco de dados ou serviços de logging, evitando múltiplas instâncias que poderiam causar inconsistências ou uso ineficiente de recursos.
 
-## Exemplo de Implementação
-Vamos imaginar que precisamos criar um sistema que precisa permitir diferentes formas de pagamento: cartão de crédito, boleto, pix, etc. Cada forma de pagamento tem sua regra de processamento e, seria interessante, manter o código flexível, fácil de estender e sem usar `if-else` gigantes. **Este é um cenário perfeito para aplicar o padrão Strategy**.
+## Implementação do Singleton
 
-Então, o objetivo dessa atividade é criar uma interface de pagamento (`PagamentoStrategy`) e implementar diferentes estratégias de pagamento, como:
-- `PagamentoCartaoCredito`;
-- `PagamentoBoleto`,
-- `PagamentoPix`.
+Vamos imaginar que estamos desenvolvendo uma aplicação que precisa carregar as configurações do sistema apenas uma vez durante toda a execução, como por exemplo, as configurações do banco de dados, modo de debug, etc. Essas configurações devem ser acessadas de qualquer parte do sistema, mas a classe só pode ter uma única instância. Para isso, podemos implementar o padrão Singleton.
 
-Através disso, uma classe `ProcessadorPagamento` poderá utilizar essas estratégias para processar o pagamento de forma flexível.
+**Requisitos da classe:**
+- Atributos privados como `modoDebug` (booleano) e `caminhoBanco` (String);
+- Um construtor privado, para que nenhuma outra classe consiga instanciar diretamente;
+- Um método `getInstance()` público e estático, que retorna a única instância da classe e,
+- Métodos públicos `get` e `set` para os atributos.
 
-## Estrutura do Projeto
+## Como funciona?
+A arquitetura do Singleton é simples e se encontra dentro de `src`:
 ```
 src/
 ├── App.java
-├── PagamentoStrategy.java         
-├── PagamentoCartaoCredito.java   
-├── PagamentoBoleto.java          
-├── PagamentoPix.java             
-└── ProcessadorPagamento.java   
+│
+├── TesteSingleton.java  
+│
+└── ConfiguracaoSistema.java
+    
 ```
 
-A arquitetura segue a lógica do padrão Strategy: separar como fazemos um pagamento do objeto que executa esse pagamento.
-- `PagamentoStrategy.java` é a interface, a “regra do jogo”, que diz o que uma estratégia de pagamento deve ter: um método pagar(double valor).
-- `PagamentoCartaoCredito.java`, `PagamentoPix.java`, `PagamentoBoleto.java` são as estratégias concretas e cada uma implementa `PagamentoStrategy` e define o comportamento do método `pagar()` de forma diferente.
-- `ProcessadorPagamento.java` é quem usa a estratégia, ele recebe dinamicamente qual tipo de pagamento será utilizado (por meio do método `setEstrategia`) e executa o pagamento com `processarPagamento`.
-- `App.java` é o ponto de entrada, é onde testamos trocando de estratégia em tempo de execução, simulando pagamentos com diferentes formas.
+Cada arquivo tem uma função específica:
+- `App.java`: classe principal que inicia a aplicação e demonstra o uso do Singleton.
+    - ele guarda duas informações: o modo de debug e o caminho do banco de dados, que são acessados através da instância única da classe `ConfiguracaoSistema`.
+- `TesteSingleton.java`: classe de teste que verifica se o Singleton está funcionando corretamente.
+    - ele cria duas referências para a instância do Singleton e modifica suas configurações, garantindo que ambas as referências apontem para a mesma instância.
+- `ConfiguracaoSistema.java`: implementa o padrão Singleton, com um construtor privado, atributos `modoDebug` e `caminhoBanco`, e o método `getInstance()`.

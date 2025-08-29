@@ -1,14 +1,11 @@
 public class App {
     public static void main(String[] args) {
-        ProcessadorPagamento processador = new ProcessadorPagamento();
+        System.out.println("Iniciando aplicação...");
 
-        processador.setEstrategia(new PagamentoCartaoCredito());
-        processador.processarPagamento(150.00);
+        // Uso direto do Singleton aqui também (opcional)
+        ConfiguracaoSistema config = ConfiguracaoSistema.getInstance();
+        config.setModoDebug(false);
 
-        processador.setEstrategia(new PagamentoPix());
-        processador.processarPagamento(75.50);
-
-        processador.setEstrategia(new PagamentoBoleto());
-        processador.processarPagamento(300.00);
+        System.out.println("Modo Debug em App: " + config.isModoDebug());
     }
 }
